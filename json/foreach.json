@@ -1,0 +1,264 @@
+{
+  "topic": "foreach",
+  "topicName": "Python 流程控制與迴圈",
+  "questionContent": [
+    {
+      "difficulty": 1,
+      "description": "基礎語法與結構",
+      "questions": [
+        {
+          "id": "e9812f6a-1b2c-4d3e-5f6a-789012345abc",
+          "question": "在 Python 中，`if`、`for`、`while` 等語句的區塊範圍是如何定義的？",
+          "code": null,
+          "options": [
+            "使用大括號 { }",
+            "使用縮排 (Indentation)",
+            "使用 begin 和 end 關鍵字",
+            "使用分號 ; 區隔"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "Python 強制使用縮排來定義程式碼區塊 (Block)，而非使用大括號。"
+        },
+        {
+          "id": "f0923a7b-2c3d-5e4f-6a7b-890123456bcd",
+          "question": "下列哪些是 Python 用來進行迴圈操作的保留字？（多選）",
+          "code": null,
+          "options": [
+            "for",
+            "while",
+            "loop",
+            "repeat"
+          ],
+          "answer": [
+            "A",
+            "B"
+          ],
+          "type": "multiple",
+          "explanation": "Python 只有 `for` 和 `while` 兩種迴圈，沒有 `loop` 或 `repeat` 關鍵字。"
+        },
+        {
+          "id": "a1034b8c-3d4e-6f5a-7b8c-901234567cde",
+          "question": "執行下列程式碼 `for i in range(3): print(i)`，最後輸出的數字為何？",
+          "code": null,
+          "options": [
+            "3",
+            "2",
+            "1",
+            "0"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`range(3)` 會產生 0, 1, 2，因此最後一個印出的數字是 2。"
+        }
+      ]
+    },
+    {
+      "difficulty": 2,
+      "description": "迴圈控制與 Iterable",
+      "questions": [
+        {
+          "id": "b2145c9d-4e5f-7a6b-8c9d-012345678def",
+          "question": "下列哪些資料型態是**可迭代的 (Iterable)**，可以用在 `for` 迴圈中？（多選）",
+          "code": null,
+          "options": [
+            "String (字串)",
+            "List (串列)",
+            "Integer (整數)",
+            "Dictionary (字典)"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "D"
+          ],
+          "type": "multiple",
+          "explanation": "整數 (int) 不是可迭代物件，若寫 `for i in 10:` 會發生 TypeError。"
+        },
+        {
+          "id": "c3256d0e-5f6a-8b7c-9d0e-123456789ef0",
+          "question": "執行下列程式碼後，會印出什麼？\nx = 1\nwhile x < 4:\n    print(x, end=\" \")\n    x += 2",
+          "code": null,
+          "options": [
+            "1 2 3",
+            "1 3",
+            "1 2 3 4",
+            "1"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "第一次 x=1 (印出)，x變3；第二次 x=3 (印出)，x變5；第三次 x=5 不小於 4，結束。"
+        },
+        {
+          "id": "d4367e1f-6a7b-9c8d-0e1f-234567890f01",
+          "question": "關於 `range(start, stop, step)` 的用法，下列敘述何者正確？",
+          "code": null,
+          "options": [
+            "`stop` 參數包含在產生的序列中",
+            "`step` 可以是浮點數 (如 0.5)",
+            "`range(5)` 等同於 `range(0, 5)`",
+            "`range` 會回傳一個 List 物件"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "A錯誤(不包含stop)；B錯誤(step必須是整數)；D錯誤(Python 3 回傳 range 物件，需轉型才變 List)。"
+        }
+      ]
+    },
+    {
+      "difficulty": 3,
+      "description": "中斷控制與巢狀迴圈",
+      "questions": [
+        {
+          "id": "e5478f2a-7b8c-0d9e-1f2a-345678901012",
+          "question": "執行下列程式碼，最後輸出的結果為何？\nfor i in range(5):\n    if i == 3:\n        break\n    print(i, end=\"\")",
+          "code": null,
+          "options": [
+            "01234",
+            "012",
+            "0123",
+            "0124"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "當 i 等於 3 時執行 `break`，強制跳出迴圈，因此只印到 2。"
+        },
+        {
+          "id": "f6589a3b-8c9d-1e0f-2a3b-456789012123",
+          "question": "關於 `break`, `continue`, `pass` 的敘述，哪些是正確的？（多選）",
+          "code": null,
+          "options": [
+            "`break` 會跳出最內層的迴圈",
+            "`continue` 會跳過本次迭代，直接進入下一次",
+            "`pass` 不做任何事，僅作為語法佔位符",
+            "`break` 可以跳出多層巢狀迴圈"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "Python 的 `break` 只能跳出當下所在的**那一層**迴圈，無法一次跳出多層。"
+        },
+        {
+          "id": "0a69bc4c-9d0e-2f1a-3b4c-567890123234",
+          "question": "執行下列巢狀迴圈，`print(\"Hi\")` 總共會執行幾次？\nfor i in range(3):\n    for j in range(2):\n        if i == j:\n            continue\n        print(\"Hi\")",
+          "code": null,
+          "options": [
+            "6 次",
+            "5 次",
+            "4 次",
+            "3 次"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "總迭代 3x2=6 次。當 (i,j) 為 (0,0) 與 (1,1) 時會 continue，扣除 2 次，剩 4 次。"
+        }
+      ]
+    },
+    {
+      "difficulty": 4,
+      "description": "迭代技巧 (Enumerate, Zip, Dict)",
+      "questions": [
+        {
+          "id": "1b7acd5d-0e1f-3a2b-4c5d-678901234345",
+          "question": "若要同時取得 List 的索引(Index)與數值(Value)，應該使用哪個函式？",
+          "code": null,
+          "options": [
+            "map()",
+            "zip()",
+            "enumerate()",
+            "range()"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "`enumerate(list)` 會回傳 (index, value) 的 Tuple。"
+        },
+        {
+          "id": "2c8bde6e-1f2a-4b3c-5d6e-789012345456",
+          "question": "對字典 `d = {'a': 1, 'b': 2}` 進行迭代 `for x in d:`，`x` 的值為何？",
+          "code": null,
+          "options": [
+            "字典的 Key ('a', 'b')",
+            "字典的 Value (1, 2)",
+            "字典的 Item ('a', 1)...",
+            "隨機"
+          ],
+          "answer": "A",
+          "type": "single",
+          "explanation": "直接對字典迭代，預設是取得 Key。若要 Value 需用 `d.values()`。"
+        },
+        {
+          "id": "3d9cef7f-2a3b-5c4d-6e7f-890123456567",
+          "question": "關於 `zip()` 函式的特性，下列哪些正確？（多選）",
+          "code": null,
+          "options": [
+            "可以同時迭代多個 Iterable",
+            "迭代長度以最短的 Iterable 為準",
+            "迭代長度以最長的 Iterable 為準",
+            "回傳的是一個 List"
+          ],
+          "answer": [
+            "A",
+            "B"
+          ],
+          "type": "multiple",
+          "explanation": "`zip` 會以最短的序列為停止點。Python 3 的 `zip` 回傳的是 iterator 而非 List。"
+        }
+      ]
+    },
+    {
+      "difficulty": 5,
+      "description": "進階迴圈與陷阱",
+      "questions": [
+        {
+          "id": "4e0df08a-3b4c-6d5e-7f8a-901234567678",
+          "question": "Python 迴圈支援 `else` 子句，請問 `for-else` 的 `else` 區塊何時會執行？",
+          "code": null,
+          "options": [
+            "當迴圈被 break 中斷時",
+            "當迴圈正常執行完畢（沒有遇到 break）時",
+            "每次迴圈結束都會執行",
+            "當迴圈拋出例外時"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "這是 Python 特有的語法，通常用於搜尋：若迴圈跑完都沒 break (沒找到)，則執行 else。"
+        },
+        {
+          "id": "5f1e019b-4c5d-7e6f-8a9b-012345678789",
+          "question": "在 `for` 迴圈中直接修改正在迭代的 List (例如移除元素)，會發生什麼事？",
+          "code": null,
+          "options": [
+            "Python 會自動修正索引，安全無虞",
+            "會拋出 RuntimeError",
+            "可能會跳過某些元素或導致索引錯亂",
+            "會變成無限迴圈"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "因為 List 長度改變但內部迭代器的索引持續增加，會導致跳過元素。建議迭代副本 `for x in list[:]`。"
+        },
+        {
+          "id": "6a2f12ac-5d6e-8f7a-9b0c-123456789890",
+          "question": "下列關於 Python 迭代器協議 (Iterator Protocol) 的敘述，哪些正確？（多選）",
+          "code": null,
+          "options": [
+            "物件必須實作 `__iter__` 方法",
+            "物件必須實作 `__next__` 方法",
+            "當沒有更多元素時，`__next__` 應拋出 `StopIteration` 例外",
+            "List 本身就是一個迭代器 (Iterator)"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "D 錯誤，List 是 Iterable (可迭代物件)，但不是 Iterator (迭代器)。List 必須透過 `iter(list)` 才能取得 Iterator。"
+        }
+      ]
+    }
+  ]
+}

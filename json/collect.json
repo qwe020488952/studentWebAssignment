@@ -1,0 +1,265 @@
+{
+  "topic": "collect",
+  "topicName": "Python 集合型態 (Tuple, List, Dict, Set)",
+  "questionContent": [
+    {
+      "difficulty": 1,
+      "description": "集合定義與基礎語法",
+      "questions": [
+        {
+          "id": "a1b2c3d4-e5f6-4789-a012-34567890abc1",
+          "question": "在 Python 中，使用哪種括號來定義 List (串列)？",
+          "code": null,
+          "options": [
+            "( ) 小括號",
+            "[ ] 中括號",
+            "{ } 大括號",
+            "< > 尖括號"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "List 使用中括號 `[]`，Tuple 使用小括號 `()`，Dict 與 Set 使用大括號 `{}`。"
+        },
+        {
+          "id": "b2c3d4e5-f6a7-4890-1234-567890abcdef",
+          "question": "下列哪一種資料結構是**不可變的 (Immutable)**？",
+          "code": null,
+          "options": [
+            "List",
+            "Dictionary",
+            "Set",
+            "Tuple"
+          ],
+          "answer": "D",
+          "type": "single",
+          "explanation": "Tuple 一旦建立後，其元素的數量與內容（若為不可變物件）即無法更動。"
+        },
+        {
+          "id": "c3d4e5f6-a7b8-4901-2345-67890abcdef1",
+          "question": "下列哪些語法可以建立一個**空**的容器？（多選）",
+          "code": null,
+          "options": [
+            "my_list = []",
+            "my_tuple = ()",
+            "my_dict = {}",
+            "my_set = {}"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "`{}` 預設是用來建立空字典 (Dict)。若要建立空集合 (Set)，必須使用 `set()` 建構式，因此 D 選項錯誤。"
+        }
+      ]
+    },
+    {
+      "difficulty": 2,
+      "description": "基礎操作 (存取、新增、刪除)",
+      "questions": [
+        {
+          "id": "d4e5f6a7-b8c9-4012-3456-7890abcdef12",
+          "question": "若 `data = {\"name\": \"Alice\", \"age\": 25}`，下列何者可以正確取得 `25`？",
+          "code": null,
+          "options": [
+            "data[1]",
+            "data[\"age\"]",
+            "data.get(25)",
+            "data.age"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "Dictionary 是透過 Key 來存取 Value，無法使用索引或屬性存取。"
+        },
+        {
+          "id": "e5f6a7b8-c9d0-4123-4567-890abcdef123",
+          "question": "執行下列程式碼後，List 的內容為何？\nL = [1, 2]\nL.append([3, 4])",
+          "code": null,
+          "options": [
+            "[1, 2, 3, 4]",
+            "[1, 2, [3, 4]]",
+            "[[1, 2], 3, 4]",
+            "Error"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`append` 會將參數視為「單一元素」加入至 List 末端。若要合併兩個 List 應使用 `extend` 或 `+`。"
+        },
+        {
+          "id": "f6a7b8c9-d0e1-4234-5678-90abcdef1234",
+          "question": "下列哪些方法可以用來從 List 中移除元素？（多選）",
+          "code": null,
+          "options": [
+            "L.remove(x)",
+            "L.pop()",
+            "del L[i]",
+            "L.delete(x)"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "List 沒有 `delete()` 方法。`remove` 依值刪除，`pop` 依索引取出並刪除，`del` 依索引刪除。"
+        }
+      ]
+    },
+    {
+      "difficulty": 3,
+      "description": "切片、特性與常用方法",
+      "questions": [
+        {
+          "id": "0a1b2c3d-4e5f-4678-9012-34567890abcd",
+          "question": "執行下列程式碼後，輸出的長度為何？\ns = {1, 2, 2, 3, 3, 3}\nprint(len(s))",
+          "code": null,
+          "options": [
+            "6",
+            "3",
+            "1",
+            "Error"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "Set (集合) 的特性是元素**不重複**，重複的 2 和 3 會被自動過濾，剩下 `{1, 2, 3}`。"
+        },
+        {
+          "id": "1b2c3d4e-5f6a-4789-0123-456789abcdef",
+          "question": "執行 List 切片 `nums = [0, 1, 2, 3, 4]`，`print(nums[-2:])` 的結果是？",
+          "code": null,
+          "options": [
+            "[3, 4]",
+            "[2, 3]",
+            "[4, 3]",
+            "[3]"
+          ],
+          "answer": "A",
+          "type": "single",
+          "explanation": "`[-2:]` 表示從倒數第二個元素開始取到最後。"
+        },
+        {
+          "id": "2c3d4e5f-6a7b-4890-1234-567890abcdef",
+          "question": "關於 Dictionary 的操作，下列哪些敘述正確？（多選）",
+          "code": null,
+          "options": [
+            "`keys()` 回傳字典所有的鍵",
+            "`values()` 回傳字典所有的值",
+            "`items()` 回傳 (key, value) 的 Tuple 列表",
+            "字典的 Key 可以是 List (如 `{[1,2]: 'value'}`)"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "D 是錯誤的，字典的 Key 必須是**可雜湊的 (Hashable)** / 不可變物件，因此 List 不能當作 Key，但 Tuple 可以。"
+        }
+      ]
+    },
+    {
+      "difficulty": 4,
+      "description": "可變性陷阱與 Hashable",
+      "questions": [
+        {
+          "id": "3d4e5f6a-7b8c-4901-2345-67890abcdef1",
+          "question": "執行下列程式碼，是否會發生錯誤？\nt = (1, 2, [3, 4])\nt[2].append(5)",
+          "code": null,
+          "options": [
+            "會，因為 Tuple 是不可變的",
+            "不會，t 變成 (1, 2, [3, 4, 5])",
+            "不會，但 t 內容不變",
+            "會，因為 List 不能放在 Tuple 裡"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "雖然 Tuple 本身不可變（不能讓 `t[2]` 指向別的物件），但 `t[2]` 指向的 List 物件本身是**可變的**，因此可以修改該 List 的內容。"
+        },
+        {
+          "id": "4e5f6a7b-8c9d-0123-4567-890abcdef123",
+          "question": "下列關於 `sort()` 與 `sorted()` 的比較，何者正確？",
+          "code": null,
+          "options": [
+            "`list.sort()` 會回傳一個新的 List，原 List 不變",
+            "`sorted(list)` 會就地修改原 List，不回傳值",
+            "`list.sort()` 是就地修改 (In-place)，回傳 None",
+            "兩者功能完全相同"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "`sort()` 是 List 物件的方法，會直接修改該 List；`sorted()` 是內建函式，會回傳一個排序後的新 List，原 List 不變。"
+        },
+        {
+          "id": "5f6a7b8c-9d0e-1234-5678-90abcdef1234",
+          "question": "下列哪些物件**可以**作為 Dictionary 的 Key 或 Set 的元素？（多選）",
+          "code": null,
+          "options": [
+            "10 (int)",
+            "(1, 2) (Tuple)",
+            "[1, 2] (List)",
+            "{\"a\": 1} (Dict)"
+          ],
+          "answer": [
+            "A",
+            "B"
+          ],
+          "type": "multiple",
+          "explanation": "Dict 的 Key 與 Set 的元素都必須是 **Hashable** (通常是不可變物件)。List 和 Dict 是可變的，因此不能使用。"
+        }
+      ]
+    },
+    {
+      "difficulty": 5,
+      "description": "生成式、解包與效能",
+      "questions": [
+        {
+          "id": "6a7b8c9d-0e1f-2345-6789-0abcdef12345",
+          "question": "執行下列程式碼後，`g` 的型別為何？\ng = (x * 2 for x in range(3))",
+          "code": null,
+          "options": [
+            "tuple",
+            "list",
+            "generator",
+            "set"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "使用圓括號 `()` 包裹的生成式是 **Generator Expression** (生成器表達式)，而非 Tuple Comprehension (Python 沒有 Tuple Comprehension，若要轉 Tuple 需用 `tuple()`)。"
+        },
+        {
+          "id": "7b8c9d0e-1f2a-3456-7890-abcdef123456",
+          "question": "關於 List 與 Set 的搜尋效能 (`x in container`)，下列敘述何者正確？",
+          "code": null,
+          "options": [
+            "List 比較快，因為它是連續記憶體",
+            "Set 比較快，平均時間複雜度為 O(1)",
+            "兩者速度差不多",
+            "Set 比較慢，因為要計算 Hash"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "Set 內部實作類似 Hash Table，搜尋特定元素的平均時間複雜度為 O(1)；List 必須從頭遍歷，複雜度為 O(n)。"
+        },
+        {
+          "id": "8c9d0e1f-2a3b-4567-8901-bcdef1234567",
+          "question": "關於 Python 的解包 (Unpacking) 語法，下列哪些是合法的？（多選）",
+          "code": null,
+          "options": [
+            "a, b = [1, 2]",
+            "a, *b, c = [1, 2, 3, 4, 5]",
+            "x, y = (10, 20)",
+            "{a, b} = {1, 2}"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "D 是錯誤的，集合 (Set) 是無序的，無法保證解包的對應順序，且語法上賦值左邊不能是 `{}` 形式。B 會讓 `a=1`, `c=5`, `b=[2,3,4]`。"
+        }
+      ]
+    }
+  ]
+}

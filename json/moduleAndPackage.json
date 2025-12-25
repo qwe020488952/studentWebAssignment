@@ -1,0 +1,258 @@
+{
+  "topic": "ModuleAndPackage",
+  "topicName": "Python 模組與套件",
+  "questionContent": [
+    {
+      "difficulty": 1,
+      "description": "模組引入與基礎語法",
+      "questions": [
+        {
+          "id": "9a0b1c2d-3e4f-5a6b-7c8d-0123456789ab",
+          "question": "在 Python 中，若要引入一個模組 (Module)，應使用哪個關鍵字？",
+          "code": null,
+          "options": [
+            "include",
+            "using",
+            "import",
+            "require"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "Python 使用 `import` 關鍵字來載入模組。"
+        },
+        {
+          "id": "a1b2c3d4-e5f6-7a8b-9c0d-1234567890bc",
+          "question": "若要將 `math` 模組引入並取別名為 `m`，下列語法何者正確？",
+          "code": null,
+          "options": [
+            "import math as m",
+            "import m from math",
+            "using math as m",
+            "import math like m"
+          ],
+          "answer": "A",
+          "type": "single",
+          "explanation": "使用 `as` 關鍵字可以為引入的模組設定別名 (Alias)。"
+        },
+        {
+          "id": "b2c3d4e5-f6a7-8b9c-0d1e-2345678901cd",
+          "question": "下列哪些是 Python 內建的標準函式庫 (Standard Library)？（多選）",
+          "code": null,
+          "options": [
+            "math",
+            "random",
+            "numpy",
+            "sys"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "D"
+          ],
+          "type": "multiple",
+          "explanation": "`numpy` 是第三方套件，需要透過 pip 安裝；其他皆為內建。"
+        }
+      ]
+    },
+    {
+      "difficulty": 2,
+      "description": "特定引入與套件管理",
+      "questions": [
+        {
+          "id": "c3d4e5f6-a7b8-9c0d-1e2f-3456789012de",
+          "question": "若只想從 `math` 模組中引入 `sqrt` 函式，應使用哪種語法？",
+          "code": null,
+          "options": [
+            "import sqrt from math",
+            "from math import sqrt",
+            "import math.sqrt",
+            "include math.sqrt"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "特定成員引入使用 `from Module import Item` 的語法。"
+        },
+        {
+          "id": "d4e5f6a7-b8c9-0d1e-2f3a-4567890123ef",
+          "question": "Python 用來管理第三方套件安裝與移除的標準工具是？",
+          "code": null,
+          "options": [
+            "npm",
+            "gem",
+            "pip",
+            "brew"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "`pip` (Pip Installs Packages) 是 Python 官方推薦的套件管理工具。"
+        },
+        {
+          "id": "e5f6a7b8-c9d0-1e2f-3a4b-5678901234f0",
+          "question": "執行 `dir(math)` 的主要用途是什麼？",
+          "code": null,
+          "options": [
+            "刪除 math 模組",
+            "列出 math 模組中定義的所有屬性與函式名稱",
+            "顯示 math 模組的安裝路徑",
+            "執行 math 模組內的所有函式"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`dir()` 函式可用來查看物件或模組內的屬性列表。"
+        }
+      ]
+    },
+    {
+      "difficulty": 3,
+      "description": "套件結構與程式進入點",
+      "questions": [
+        {
+          "id": "f6a7b8c9-d0e1-2f3a-4b5c-678901234501",
+          "question": "在 Python 3.3 之前，資料夾內必須包含哪個檔案，Python 才會將其視為一個「套件 (Package)」？",
+          "code": null,
+          "options": [
+            "__package__.py",
+            "__init__.py",
+            "__main__.py",
+            "config.py"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`__init__.py` 用於標識該目錄為 Python 套件，並可在引入時執行初始化程式碼。"
+        },
+        {
+          "id": "07b8c9da-e1f2-3a4b-5c6d-789012345612",
+          "question": "程式碼區塊 `if __name__ == \"__main__\":` 的主要作用為何？",
+          "code": null,
+          "options": [
+            "定義主類別",
+            "檢查是否有語法錯誤",
+            "判斷檔案是「被直接執行」還是「被當作模組引入」",
+            "強制程式進入無窮迴圈"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "當檔案被直接執行時，`__name__` 為 `\"__main__\"`；若被 import，則為模組名稱。"
+        },
+        {
+          "id": "18c9daeb-f2a3-4b5c-6d7e-890123456723",
+          "question": "下列哪些關於 Python 模組搜尋路徑的敘述正確？（多選）",
+          "code": null,
+          "options": [
+            "Python 會搜尋 `sys.path` 列出的路徑",
+            "當前執行的目錄通常是搜尋路徑的第一順位",
+            "環境變數 `PYTHONPATH` 可以用來增加搜尋路徑",
+            "只能將模組放在 Python 安裝目錄下的 Lib 資料夾"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "D 錯誤，Python 會依照 sys.path 搜尋，只要路徑在清單中皆可被引入。"
+        }
+      ]
+    },
+    {
+      "difficulty": 4,
+      "description": "相對引入與路徑控制",
+      "questions": [
+        {
+          "id": "29daebfc-03b4-5c6d-7e8f-901234567834",
+          "question": "在套件內部進行「相對引入 (Relative Import)」時，`.` 代表什麼？\nfrom . import utils",
+          "code": null,
+          "options": [
+            "根目錄",
+            "當前目錄",
+            "上一層目錄",
+            "系統路徑"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`.` 代表當前目錄，`..` 代表上一層目錄。"
+        },
+        {
+          "id": "3aebfc0d-14c5-6d7e-8f9a-012345678945",
+          "question": "遇到 `ModuleNotFoundError` 時，下列哪些是可能的解決與除錯方式？（多選）",
+          "code": null,
+          "options": [
+            "檢查 `sys.path` 是否包含該模組的路徑",
+            "確認是否有 `__init__.py` 檔案（若為套件）",
+            "使用 `pip install` 安裝該套件",
+            "重新啟動電腦"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "D 雖是通用的電腦修復法，但在 Python 開發中通常無效且非正規解法。"
+        },
+        {
+          "id": "4bfcd1e-25d6-7e8f-9a0b-123456789056",
+          "question": "關於「循環引入 (Circular Import)」的問題，下列敘述何者正確？",
+          "code": null,
+          "options": [
+            "Python 會自動解決所有循環引入問題",
+            "通常發生在兩個模組互相 import 對方時",
+            "只要使用 `import` 而非 `from ... import` 就絕對不會發生",
+            "這是語法錯誤，編譯時就會報錯"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "當模組 A 引入 B，而 B 又引入 A，且在頂層執行時，容易導致部分內容尚未定義而報錯。"
+        }
+      ]
+    },
+    {
+      "difficulty": 5,
+      "description": "進階模組特性與動態載入",
+      "questions": [
+        {
+          "id": "5c0de2f-36e7-8f9a-0b1c-234567890167",
+          "question": "在 `__init__.py` 中定義 `__all__` 變數的主要用途為何？",
+          "code": null,
+          "options": [
+            "列出該套件依賴的所有外部函式庫",
+            "定義當使用者執行 `from package import *` 時，實際會引入哪些名稱",
+            "強制檢查型別",
+            "設定套件的版本號"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`__all__` 是一個字串列表，控制 `import *` 的行為，避免污染命名空間。"
+        },
+        {
+          "id": "6d1ef3a-47f8-9a0b-1c2d-345678901278",
+          "question": "若需要在程式執行期間「動態」載入一個字串名稱的模組（例如 'json'），應使用哪個模組？",
+          "code": null,
+          "options": [
+            "dynamic",
+            "importlib",
+            "sys",
+            "os"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`importlib.import_module('module_name')` 支援以字串動態載入模組。"
+        },
+        {
+          "id": "7e2f04b-58a9-0b1c-2d3e-456789012389",
+          "question": "關於 `sys.modules` 的敘述，下列何者正確？",
+          "code": null,
+          "options": [
+            "它是一個列表，儲存所有模組的路徑",
+            "它是一個字典，快取了所有已載入的模組物件",
+            "修改它不會影響 `import` 的行為",
+            "它唯讀不可修改"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`sys.modules` 是一個字典，當 `import` 時 Python 會先檢查此字典，若已存在則直接使用快取，避免重複載入。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>測驗進行中</title>
+        <link rel="stylesheet" href="css/layout.css">
+        <link rel="stylesheet" href="css/style.css">
+        <script src="js/jquery-3.7.1.min.js"></script>
+        <script src="js/common.js"></script>
+        <style>
+            .header-wrapper {
+                overflow: hidden;
+                margin-bottom: 20px;
+            }
+
+            .page-title-inline {
+                text-align: left;
+                display: inline-block;
+                margin: 0;
+                vertical-align: middle;
+            }
+
+            .pagination-container {
+                text-align: center;
+                margin: 30px 0;
+            }
+
+            .page-indicator {
+                margin: 0 15px;
+                font-weight: bold;
+                color: var(--text-light);
+            }
+
+            .submit-container {
+                text-align: center;
+            }
+
+            .btn-submit-exam {
+                width: 200px;
+            }
+
+            .modal-title-primary {
+                color: var(--primary);
+            }
+
+            .modal-btn-container {
+                text-align: center;
+                margin-top: 20px;
+            }
+
+            .question-col {
+                margin-bottom: 10px;
+            }
+
+            .option-badge {
+                background: #ddd;
+                padding: 2px 6px;
+                border-radius: 4px;
+                margin-right: 5px;
+                font-size: 0.9em;
+                vertical-align: 1px;
+            }
+
+            .question-title-text {
+                font-size: 1.1rem;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header-wrapper">
+                <div id="timerDisplay" class="sticky-timer">00:00</div>
+                <h1 class="page-title page-title-inline">測驗中</h1>
+            </div>
+
+            <div id="quizContainer">
+            </div>
+
+            <div class="pagination-container">
+                <button id="prevBtn" class="btn btn-outline">上一頁</button>
+                <span id="pageIndicator" class="page-indicator">1 / 1</span>
+                <button id="nextBtn" class="btn btn-outline">下一頁</button>
+            </div>
+
+            <div class="submit-container">
+                <button id="submitBtn" class="btn btn-primary btn-submit-exam">交卷</button>
+            </div>
+        </div>
+
+        <div id="universalModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" id="modalCloseBtn">&times;</span>
+                <h2 id="modalTitle" class="modal-title-primary">標題</h2>
+                <p id="modalDesc">內容</p>
+                <div class="modal-btn-container">
+                    <button id="modalConfirmBtn" class="btn btn-primary">確認</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            $(function() {
+                const storedData = sessionStorage.getItem('currentQuizData');
+                if (!storedData) {
+                    alert("無資料，回首頁");
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                const quizData = JSON.parse(storedData);
+                const questions = quizData.questions;
+                let userAnswers = {};
+                let currentPage = 1;
+                const perPage = quizData.questionCount || 5;
+                const totalPages = Math.ceil(questions.length / perPage);
+
+                // Timer
+                let timeLeft = quizData.time * 60;
+                const timer = setInterval(() => {
+                    timeLeft--;
+                    const m = Math.floor(timeLeft / 60).toString().padStart(2,'0');
+                    const s = (timeLeft % 60).toString().padStart(2,'0');
+                    $('#timerDisplay').text(`${m}:${s}`);
+                    if(timeLeft <= 0) {
+                        clearInterval(timer);
+                        showModal("時間到", "考試結束，將自動交卷", submitExam);
+                    }
+                }, 1000);
+
+                // Render Page
+                function renderQuestions() {
+                    const start = (currentPage - 1) * perPage;
+                    const end = Math.min(start + perPage, questions.length);
+                    const currentQs = questions.slice(start, end);
+
+                    // 清空，重長
+                    $('#quizContainer').empty();
+
+                    currentQs.forEach((q, idx) => {
+                        const globalIdx = start + idx + 1;
+                        const type = q.type === 'single' ? 'radio' : 'checkbox';
+
+                        let optionsHtml = '';
+                        q.options.forEach((opt, i) => {
+                            const char = String.fromCharCode(65 + i);
+
+                            // 檢查是否選過
+                            let checked = '';
+                            let selectedClass = '';
+                            const myAns = userAnswers[q.id];
+                            if (myAns) {
+                                if ( (type === 'radio' && myAns === char) ||
+                                    (type === 'checkbox' && myAns.includes(char)) ) {
+                                    checked = 'checked';
+                                    selectedClass = 'selected'; // 對應 style.css
+                                }
+                            }
+
+                            // 使用 .question-col, .option-badge 等 Class
+                            optionsHtml += `
+                                <div class="col-12 md-col-6 question-col">
+                                    <label class="form-check-label ${selectedClass}">
+                                        <input type="${type}" name="q_${q.id}" value="${char}" class="form-check-input" ${checked}>
+                                        <span class="badge option-badge">${char}</span>
+                                        ${opt}
+                                    </label>
+                                </div>
+                            `;
+                        });
+
+                        // 使用 .question-title-text Class
+                        const html = `
+                            <div class="card">
+                                <h3 class="question-title-text">
+                                    <span class="q-number-badge">${globalIdx}</span>
+                                    ${q.question}
+                                </h3>
+                                <div class="row">
+                                    ${optionsHtml}
+                                </div>
+                            </div>
+                        `;
+                        $('#quizContainer').append(html);
+                    });
+
+                    $('#pageIndicator').text(`${currentPage} / ${totalPages}`);
+                    $('#prevBtn').prop('disabled', currentPage === 1);
+                    $('#nextBtn').prop('disabled', currentPage === totalPages);
+                }
+
+                // 監聽選項改變 (使用 closest 確保一定抓得到父層 label)
+                $('#quizContainer').on('change', 'input', function() {
+                    const name = $(this).attr('name');
+                    const qId = name.replace('q_', '');
+                    const val = $(this).val();
+                    const type = $(this).attr('type');
+
+                    if (type === 'radio') {
+                        // 單選邏輯
+                        userAnswers[qId] = val;
+
+                        // 先把同一題所有選項的 selected 移除
+                        $(`input[name="${name}"]`).closest('.form-check-label').removeClass('selected');
+
+                        // 幫當前被點選的選項加上 selected
+                        $(this).closest('.form-check-label').addClass('selected');
+
+                    } else {
+                        // 多選邏輯
+                        if (!userAnswers[qId]) userAnswers[qId] = [];
+
+                        if ($(this).is(':checked')) {
+                            userAnswers[qId].push(val);
+                            $(this).closest('.form-check-label').addClass('selected');
+                        } else {
+                            userAnswers[qId] = userAnswers[qId].filter(v => v !== val);
+                            $(this).closest('.form-check-label').removeClass('selected');
+                        }
+                    }
+                });
+
+                $('#prevBtn').click(() => {
+                    if(currentPage > 1) {
+                        currentPage--;
+                        renderQuestions();
+                        window.scrollTo(0,0);
+                    }
+                });
+                $('#nextBtn').click(() => {
+                    if(currentPage < totalPages) {
+                        currentPage++;
+                        renderQuestions();
+                        window.scrollTo(0,0); }
+                });
+
+                $('#submitBtn').click(() => {
+                    const answered = Object.keys(userAnswers).length;
+                    const total = questions.length;
+                    showModal("確認交卷", `已作答 ${answered} / ${total} 題，確定提交？`, submitExam);
+                });
+
+                function submitExam() {
+                    clearInterval(timer);
+
+                    // 產生本次成績紀錄
+                    const recordDetails = questions.map(q => {
+                        const myAns = userAnswers[q.id] || null;
+                        // 比對答案邏輯
+                        let isCorrect = false;
+                        if (q.type === 'single') {
+                            isCorrect = (myAns === q.answer);
+                        } else {
+                            const ansStr = Array.isArray(q.answer) ? q.answer.sort().join('') : q.answer;
+                            const myStr = Array.isArray(myAns) ? myAns.sort().join('') : '';
+                            isCorrect = (ansStr === myStr);
+                        }
+                        return { qId: q.id, myAns: myAns, isCorrect: isCorrect };
+                    });
+
+                    const score = recordDetails.filter(r => r.isCorrect).length;
+
+                    const recordObj = {
+                        timestamp: Date.now(),
+                        score: score,
+                        total: questions.length,
+                        details: recordDetails // 只存 ID 和 對錯，省空間
+                    };
+
+                    // 呼叫 common.js 的儲存功能 (加到歷史陣列)
+                    saveQuizRecord(recordObj);
+
+                    window.location.href = 'record.html';
+                }
+
+                renderQuestions();
+            });
+        </script>
+    </body>
+</html>

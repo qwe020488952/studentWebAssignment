@@ -1,0 +1,253 @@
+{
+  "topic": "tryCatchAndClass",
+  "topicName": "例外處理與物件導向 (Class)",
+  "questionContent": [
+    {
+      "difficulty": 1,
+      "description": "類別定義與基礎例外",
+      "questions": [
+        {
+          "id": "8a1b2c3d-4e5f-6a7b-8c9d-0123456789ab",
+          "question": "在 Python 中，定義一個類別 (Class) 應使用哪個關鍵字？",
+          "code": null,
+          "options": [
+            "struct",
+            "object",
+            "class",
+            "def"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "Python 使用 `class` 關鍵字來定義類別，例如 `class MyClass:`。"
+        },
+        {
+          "id": "9b2c3d4e-5f6a-7b8c-9d0e-1234567890bc",
+          "question": "當程式發生錯誤時，為了避免程式崩潰 (Crash)，應使用下列哪種語法結構來捕捉錯誤？",
+          "code": null,
+          "options": [
+            "if - else",
+            "try - except",
+            "switch - case",
+            "do - while"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`try-except` 是 Python 用來捕捉並處理執行期例外 (Runtime Exception) 的標準語法。"
+        },
+        {
+          "id": "0c3d4e5f-6a7b-8c9d-0e1f-2345678901cd",
+          "question": "類別中的 `__init__` 方法通常被稱為什麼？",
+          "code": null,
+          "options": [
+            "解構子 (Destructor)",
+            "建構子 (Constructor)",
+            "主函式 (Main function)",
+            "靜態方法 (Static method)"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`__init__` 是初始化方法，當建立物件實體時會自動執行，用於設定屬性初始值，即建構子。"
+        }
+      ]
+    },
+    {
+      "difficulty": 2,
+      "description": "例外捕捉與實體方法",
+      "questions": [
+        {
+          "id": "1d4e5f6a-7b8c-9d0e-1f2a-3456789012de",
+          "question": "執行下列程式碼，若輸入除數為 0，會進入哪個區塊？\ntry:\n    print(10 / 0)\nexcept ValueError:\n    print(\"A\")\nexcept ZeroDivisionError:\n    print(\"B\")",
+          "code": null,
+          "options": [
+            "A",
+            "B",
+            "都會執行",
+            "程式崩潰"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "除以零會引發 `ZeroDivisionError`，因此會被對應的 except 區塊捕捉，印出 B。"
+        },
+        {
+          "id": "2e5f6a7b-8c9d-0e1f-2a3b-4567890123ef",
+          "question": "在類別的方法定義中，第一個參數通常命名為 `self`，它代表什麼意義？",
+          "code": null,
+          "options": [
+            "代表類別本身 (Class)",
+            "代表該類別的實體物件 (Instance)",
+            "代表全域變數",
+            "這是 Python 的保留字，沒有特殊意義"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`self` 代表函式執行當下所操作的那一個物件實體，透過它來存取該物件的屬性。"
+        },
+        {
+          "id": "3f6a7b8c-9d0e-1f2a-3b4c-5678901234f0",
+          "question": "下列關於 `try...except...else` 的敘述，何者正確？",
+          "code": null,
+          "options": [
+            "`else` 區塊只有在**發生**例外時才會執行",
+            "`else` 區塊只有在**沒有發生**例外時才會執行",
+            "`else` 區塊無論如何都會執行",
+            "Python 的 try 語句不支援 else"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`else` 區塊會在 `try` 區塊成功執行完畢且**未拋出任何例外**時執行。"
+        }
+      ]
+    },
+    {
+      "difficulty": 3,
+      "description": "繼承與 Finally",
+      "questions": [
+        {
+          "id": "4a7b8c9d-0e1f-2a3b-4c5d-678901234501",
+          "question": "執行下列程式碼，輸出結果為何？\ntry:\n    print(\"Start\")\n    raise ValueError(\"Error\")\nexcept ValueError:\n    print(\"Caught\")\nfinally:\n    print(\"End\")",
+          "code": null,
+          "options": [
+            "Start -> Caught",
+            "Start -> End",
+            "Start -> Caught -> End",
+            "Start -> End -> Caught"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "先印 Start，拋出例外後進入 except 印 Caught，最後無論如何都會執行 finally 印 End。"
+        },
+        {
+          "id": "5b8c9dae-1f2a-3b4c-5d6e-789012345612",
+          "question": "若要定義一個類別 `Dog` 繼承自 `Animal`，下列語法何者正確？",
+          "code": null,
+          "options": [
+            "class Dog extends Animal:",
+            "class Dog(Animal):",
+            "class Dog: Animal:",
+            "class Dog implements Animal:"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "Python 的繼承語法是將父類別放在類別名稱後的小括號中，如 `class Child(Parent):`。"
+        },
+        {
+          "id": "6c9daebf-2a3b-4c5d-6e7f-890123456723",
+          "question": "下列關於 `raise` 關鍵字的用途，哪些是正確的？（多選）",
+          "code": null,
+          "options": [
+            "用來手動拋出一個例外",
+            "用來捕捉例外",
+            "在 except 區塊中使用 `raise` 可以將例外重新拋出 (Re-raise)",
+            "用來定義新的例外類別"
+          ],
+          "answer": [
+            "A",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "B 是 `except` 的功能，D 是 `class` 的功能。`raise` 用於引發或傳遞例外。"
+        }
+      ]
+    },
+    {
+      "difficulty": 4,
+      "description": "進階物件導向與自定義例外",
+      "questions": [
+        {
+          "id": "7daebfc0-3b4c-5d6e-7f8a-901234567834",
+          "question": "在子類別中，若要呼叫父類別被覆寫 (Overridden) 的方法，應使用哪個函式？",
+          "code": null,
+          "options": [
+            "parent()",
+            "base()",
+            "super()",
+            "this()"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "`super()` 函式回傳父類別的代理物件，常用於呼叫父類別的 `__init__` 或其他方法。"
+        },
+        {
+          "id": "8ebfc0d1-4c5d-6e7f-8a9b-012345678945",
+          "question": "關於「類別變數 (Class Variable)」與「實體變數 (Instance Variable)」的差異，下列敘述哪些正確？（多選）",
+          "code": null,
+          "options": [
+            "類別變數是所有實體共享的",
+            "實體變數是以 `self.variable` 定義的",
+            "修改類別變數會影響所有尚未覆寫該屬性的實體",
+            "類別變數只能透過類別名稱存取，不能透過實體存取"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "D 錯誤，類別變數也可以透過實體 (`self.var`) 存取（只要該實體沒有同名的實體變數）。"
+        },
+        {
+          "id": "9fcd1e2-5d6e-7f8a-9b0c-123456789056",
+          "question": "若要自定義一個例外類別，通常應該繼承自哪個內建類別？",
+          "code": null,
+          "options": [
+            "Error",
+            "Object",
+            "Exception",
+            "BaseError"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "標準做法是繼承自 `Exception` 類別。"
+        }
+      ]
+    },
+    {
+      "difficulty": 5,
+      "description": "魔術方法與封裝",
+      "questions": [
+        {
+          "id": "0ade2f3-6e7f-8a9b-0c1d-234567890167",
+          "question": "若希望使用 `print(obj)` 時能顯示自定義的字串描述，應該實作哪個魔術方法？",
+          "code": null,
+          "options": [
+            "__init__",
+            "__str__",
+            "__del__",
+            "__print__"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`__str__` 方法定義了物件轉換為字串時的行為（readable），`__repr__` 則是用於除錯（unambiguous）。"
+        },
+        {
+          "id": "1bef3a4-7f8a-9b0c-1d2e-345678901278",
+          "question": "在 Python 中，若變數名稱以**雙底線**開頭 (如 `__balance`)，會發生什麼事？",
+          "code": null,
+          "options": [
+            "變數變成全域變數",
+            "變數變成常數 (Constant)",
+            "觸發名稱修飾 (Name Mangling)，變成 `_ClassName__balance` 以模擬私有屬性",
+            "發生 SyntaxError"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "Python 沒有真正的私有屬性，雙底線開頭會觸發 Name Mangling 機制，增加外部直接存取的難度。"
+        },
+        {
+          "id": "2cf04b5-8a9b-0c1d-2e3f-456789012389",
+          "question": "關於多重繼承 (Multiple Inheritance) 的 MRO (Method Resolution Order)，Python 採用哪種演算法？",
+          "code": null,
+          "options": [
+            "深度優先搜尋 (DFS)",
+            "廣度優先搜尋 (BFS)",
+            "C3 線性化演算法 (C3 Linearization)",
+            "隨機順序"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "Python 2.3 之後引入 C3 Linearization 來解決多重繼承中菱形繼承的問題，確保搜尋順序的一致性。"
+        }
+      ]
+    }
+  ]
+}

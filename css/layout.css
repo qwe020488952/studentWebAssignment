@@ -1,0 +1,179 @@
+/* 1. 全域設定與 Gutter 變數 */
+*, *::before, *::after {
+    /* 確保 padding 和 border 不會增加元素寬度 */
+    box-sizing: border-box;
+}
+
+/* 定義間距 (Gutter) 的大小 */
+:root {
+    --grid-gutter: 15px; /* 標準左右間距 */
+}
+
+/* 容器 (Container) */
+.container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--grid-gutter);
+    padding-right: var(--grid-gutter);
+}
+
+/* 設定容器在不同尺寸下的最大寬度 (類似 Bootstrap 的 sm/md/lg/xl) */
+/* 小螢幕 (sm) - 576px 及以上 */
+@media (min-width: 576px) {
+    .container {
+        max-width: 540px;
+    }
+}
+/* 中等螢幕 (md) - 768px 及以上 */
+@media (min-width: 768px) {
+    .container {
+        max-width: 720px;
+    }
+}
+/* 大型螢幕 (lg) - 992px 及以上 */
+@media (min-width: 992px) {
+    .container {
+        max-width: 960px;
+    }
+}
+/* 超大型螢幕 (xl) - 1200px 及以上 */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+
+/* 列 (Row) */
+.row {
+    display: flex;
+    flex-wrap: wrap; /* 讓欄位在空間不足時換行 */
+    /* 負邊距：用來抵銷內部欄位的 padding，確保內容與 container 邊緣對齊 */
+    margin-left: calc(-1 * var(--grid-gutter));
+    margin-right: calc(-1 * var(--grid-gutter));
+}
+
+/* 基礎欄位設定 (Column Base) */
+[class*="col-"] {
+    /* 欄位左右內邊距：創造欄位之間的間隔 (Gutter) */
+    padding-left: var(--grid-gutter);
+    padding-right: var(--grid-gutter);
+    width: 100%; /* 預設在手機上佔滿整行 */
+}
+
+/* 欄位寬度計算函式 (12-column System) */
+/* 欄寬 = (N / 12) * 100% */
+/* 以下是針對手機 (預設) 的 12 欄位設定： */
+
+.col-1 { width: 8.333333%; }
+.col-2 { width: 16.666667%; }
+.col-3 { width: 25%; }
+.col-4 { width: 33.333333%; }
+.col-5 { width: 41.666667%; }
+.col-6 { width: 50%; }
+.col-7 { width: 58.333333%; }
+.col-8 { width: 66.666667%; }
+.col-9 { width: 75%; }
+.col-10 { width: 83.333333%; }
+.col-11 { width: 91.666667%; }
+.col-12 { width: 100%; }
+
+
+/* 響應式斷點覆蓋 (Responsive Overrides) */
+
+/* ---- 小螢幕 (sm) - 576px 及以上 ---- */
+@media (min-width: 576px) {
+    .sm-col-1 { width: 8.333333%; }
+    .sm-col-2 { width: 16.666667%; }
+    .sm-col-3 { width: 25%; }
+    .sm-col-4 { width: 33.333333%; }
+    .sm-col-5 { width: 41.666667%; }
+    .sm-col-6 { width: 50%; }
+    .sm-col-7 { width: 58.333333%; }
+    .sm-col-8 { width: 66.666667%; }
+    .sm-col-9 { width: 75%; }
+    .sm-col-10 { width: 83.333333%; }
+    .sm-col-11 { width: 91.666667%; }
+    .sm-col-12 { width: 100%; }
+}
+
+/* ---- 中等螢幕 (md) - 768px 及以上 ---- */
+@media (min-width: 768px) {
+    .md-col-1 { width: 8.333333%; }
+    .md-col-2 { width: 16.666667%; }
+    .md-col-3 { width: 25%; }
+    .md-col-4 { width: 33.333333%; }
+    .md-col-5 { width: 41.666667%; }
+    .md-col-6 { width: 50%; }
+    .md-col-7 { width: 58.333333%; }
+    .md-col-8 { width: 66.666667%; }
+    .md-col-9 { width: 75%; }
+    .md-col-10 { width: 83.333333%; }
+    .md-col-11 { width: 91.666667%; }
+    .md-col-12 { width: 100%; }
+}
+
+/* ---- 大型螢幕 (lg) - 992px 及以上 ---- */
+@media (min-width: 992px) {
+    .lg-col-1 { width: 8.333333%; }
+    .lg-col-2 { width: 16.666667%; }
+    .lg-col-3 { width: 25%; }
+    .lg-col-4 { width: 33.333333%; }
+    .lg-col-5 { width: 41.666667%; }
+    .lg-col-6 { width: 50%; }
+    .lg-col-7 { width: 58.333333%; }
+    .lg-col-8 { width: 66.666667%; }
+    .lg-col-9 { width: 75%; }
+    .lg-col-10 { width: 83.333333%; }
+    .lg-col-11 { width: 91.666667%; }
+    .lg-col-12 { width: 100%; }
+}
+
+/* 彈出視窗本體 (預設隱藏) */
+.modal {
+    display: none; /* 預設為隱藏 */
+    position: fixed; /* 保持在視窗固定位置 */
+    z-index: 1000; /* 確保它位於其他元素之上 */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* 如果內容太多允許滾動 */
+    background-color: rgba(0, 0, 0, 0.4); /* 半透明背景遮罩 (Backdrop) */
+}
+
+/* 顯示彈出視窗的狀態 (由 JavaScript 控制) */
+.modal.is-visible {
+    display: block;
+}
+
+/* 彈出視窗內容區塊 */
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; /* 垂直置中，並留出上方空間 */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* 寬度佔 80% */
+    /*max-width: 500px; !* 最大寬度限制 *!*/
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+    /* 讓內容區塊在較小螢幕上可以更靠近頂部 */
+    margin-top: 50px;
+}
+
+/* 關閉按鈕樣式 */
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}

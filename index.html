@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Python 測驗設定</title>
+        <link rel="stylesheet" href="css/layout.css">
+        <link rel="stylesheet" href="css/style.css">
+        <script src="js/jquery-3.7.1.min.js"></script>
+        <script src="js/common.js"></script>
+        <style>
+            /* 頁面特定樣式 */
+            .page-description {
+                text-align: center;
+                color: var(--text-light);
+            }
+
+            .option-label-center {
+                text-align: center;
+            }
+
+            .error-message {
+                color: var(--danger);
+                text-align: center;
+                margin-top: 15px;
+                display: none;
+            }
+
+            .action-container {
+                text-align: center;
+                margin-top: 30px;
+            }
+
+            .btn-submit {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .history-link-container {
+                margin-top: 15px;
+            }
+
+            .history-link {
+                color: var(--text-light);
+                text-decoration: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1 class="page-title">Python 測驗設定</h1>
+            <p class="page-description">請自訂您的練習範圍與難度</p>
+            <div class="card">
+                <form id="quizForm">
+                    <div class="row">
+                        <div class="col-12 md-col-6">
+                            <h4 class="section-title"><i class="fa-solid fa-layer-group"></i> 練習範圍</h4>
+
+                            <label class="custom-option">
+                                <input type="checkbox" name="topic" value="basicType" class="form-check-input">
+                                <span class="form-check-label"><i class="fa-solid fa-code"></i> 資料型別與運算</span>
+                            </label>
+                            <label class="custom-option">
+                                <input type="checkbox" name="topic" value="collect" class="form-check-input">
+                                <span class="form-check-label"><i class="fa-solid fa-list"></i> 集合 (List, Dict)</span>
+                            </label>
+                            <label class="custom-option">
+                                <input type="checkbox" name="topic" value="foreach" class="form-check-input">
+                                <span class="form-check-label"><i class="fa-solid fa-repeat"></i> 流程控制</span>
+                            </label>
+                            <label class="custom-option">
+                                <input type="checkbox" name="topic" value="functionAndRecursion" class="form-check-input">
+                                <span class="form-check-label"><i class="fa-solid fa-cube"></i> 函式與遞迴</span>
+                            </label>
+                            <label class="custom-option">
+                                <input type="checkbox" name="topic" value="moduleAndPackage" class="form-check-input">
+                                <span class="form-check-label"><i class="fa-solid fa-repeat"></i> 模組、套件、獨立程式</span>
+                            </label>
+                            <label class="custom-option">
+                                <input type="checkbox" name="topic" value="tryCatchAndClass" class="form-check-input">
+                                <span class="form-check-label"><i class="fa-solid fa-cube"></i> 例外與類別</span>
+                            </label>
+                        </div>
+
+                        <div class="col-12 md-col-6">
+                            <h4 class="section-title"><i class="fa-solid fa-list-ol"></i> 總題數</h4>
+                            <div class="row">
+                                <div class="col-6">
+                                    <label class="custom-option">
+                                        <input type="radio" name="questionCount" value="5" class="form-check-input" checked>
+                                        <span class="form-check-label option-label-center">5 題</span>
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <label class="custom-option">
+                                        <input type="radio" name="questionCount" value="10" class="form-check-input">
+                                        <span class="form-check-label option-label-center">10 題</span>
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <label class="custom-option">
+                                        <input type="radio" name="questionCount" value="15" class="form-check-input">
+                                        <span class="form-check-label option-label-center">15 題</span>
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <label class="custom-option">
+                                        <input type="radio" name="questionCount" value="20" class="form-check-input">
+                                        <span class="form-check-label option-label-center">20 題</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <h4 class="section-title"><i class="fa-regular fa-clock"></i> 時間 (分鐘)</h4>
+                            <input type="number" id="timeInput" value="10" min="1" max="120">
+                        </div>
+                    </div>
+
+                    <div id="errorMsg" class="error-message"></div>
+
+                    <div class="action-container">
+                        <button type="submit" id="practiceBtn" class="btn btn-primary btn-submit">開始練習</button>
+                        <div class="history-link-container">
+                            <a href="record.html" class="history-link">查看歷史紀錄</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script>
+            $(function() {
+                $('#quizForm').on('submit', function(e) {
+                    e.preventDefault();
+                    const $btn = $('#practiceBtn');
+                    const $errorMsg = $('#errorMsg');
+
+                    // 蒐集資料
+                    const topics = $('input[name="topic"]:checked')
+                        .map((_, el) => {
+                            return $(el).val();
+                        })
+                        .get();
+                    const totalCount = parseInt($('input[name="questionCount"]:checked').val());
+                    const timeLimit = parseInt($('#timeInput').val());
+
+                    if (topics.length === 0) {
+                        $errorMsg.text("請至少選擇一個範圍").show();
+                        return;
+                    }
+                    $errorMsg.hide();
+                    $btn.prop('disabled', true).text("準備中...");
+
+                    // 讀取 JSON (並行)
+                    const tasks = topics.map(t => {
+                        return $.getJSON(`json/${t}.json`)
+                            .then(data => {
+                                return parseQuestionsFromData(data);
+                            })
+                            .catch(() => {
+                                return [];
+                            });
+                    });
+
+                    Promise.all(tasks).then(results => {
+                        // 3併並抽題
+                        let allQuestions = results.flat();
+
+                        if (allQuestions.length === 0) throw new Error("讀取失敗或無題目");
+
+                        // 洗牌並取出指定數量
+                        const finalQuestions = shuffleArray(allQuestions).slice(0, totalCount);
+
+                        // 4. 存入 Current Session
+                        const quizPayload = {
+                            questions: finalQuestions,
+                            time: timeLimit,
+                            questionCount: 5 // 每頁顯示
+                        };
+                        sessionStorage.setItem('currentQuizData', JSON.stringify(quizPayload));
+
+                        window.location.href = 'exam.html';
+
+                    }).catch(err => {
+                        console.error(err);
+                        $errorMsg.text("載入失敗，請檢查 JSON 檔案").show();
+                        $btn.prop('disabled', false).text("開始練習");
+                    });
+                });
+            });
+        </script>
+    </body>
+</html>

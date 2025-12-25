@@ -1,0 +1,263 @@
+{
+  "topic": "functionAndRecursion",
+  "topicName": "函式與遞迴",
+  "questionContent": [
+    {
+      "difficulty": 1,
+      "description": "函式定義與基礎語法",
+      "questions": [
+        {
+          "id": "a0e1f2a3-b4c5-4d6e-8f9a-0123456789ab",
+          "question": "在 Python 中，定義一個函式 (Function) 需要使用哪個關鍵字？",
+          "code": null,
+          "options": [
+            "function",
+            "def",
+            "func",
+            "define"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "Python 使用 `def` 關鍵字來定義函式。"
+        },
+        {
+          "id": "b1f203b4-c5d6-4e7f-90ab-1234567890cd",
+          "question": "執行下列程式碼後，會印出什麼？\ndef say_hello():\n    print(\"Hi\")\n\nsay_hello()",
+          "code": null,
+          "options": [
+            "什麼都不會印出",
+            "Hi",
+            "Error",
+            "None"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "呼叫 `say_hello()` 會執行函式內部的 `print(\"Hi\")`。"
+        },
+        {
+          "id": "c20314c5-d6e7-4f8a-01bc-2345678901de",
+          "question": "關於 `return` 關鍵字的敘述，下列何者正確？（多選）",
+          "code": null,
+          "options": [
+            "用來結束函式並回傳值",
+            "若函式沒有寫 return，預設回傳 None",
+            "一個函式內只能有一個 return",
+            "return 後面不能接任何運算式"
+          ],
+          "answer": [
+            "A",
+            "B"
+          ],
+          "type": "multiple",
+          "explanation": "C 錯誤，函式內可以有多個 return (例如在不同條件下)；D 錯誤，return 可以回傳運算結果。"
+        }
+      ]
+    },
+    {
+      "difficulty": 2,
+      "description": "參數傳遞與回傳值",
+      "questions": [
+        {
+          "id": "d31425d6-e7f8-409b-12cd-3456789012ef",
+          "question": "執行下列程式碼，輸出結果為何？\ndef add(a, b=5):\n    return a + b\nprint(add(10))",
+          "code": null,
+          "options": [
+            "10",
+            "15",
+            "5",
+            "Error"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "參數 `b` 有預設值 5，呼叫時只傳入 10 給 `a`，因此結果為 10 + 5 = 15。"
+        },
+        {
+          "id": "e42536e7-f809-41ac-23de-4567890123f0",
+          "question": "若一個函式執行 `return 1, 2`，接收到的回傳值型別為何？",
+          "code": null,
+          "options": [
+            "List [1, 2]",
+            "Tuple (1, 2)",
+            "Integer 1",
+            "Dictionary {1: 2}"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "Python 的多重回傳值本質上是將數值打包成一個 Tuple。"
+        },
+        {
+          "id": "f53647f8-091a-42bd-34ef-567890123401",
+          "question": "關於關鍵字參數 (Keyword Arguments)，下列呼叫方式何者正確？\ndef info(name, age): pass",
+          "code": null,
+          "options": [
+            "info(age=20, name=\"Bob\")",
+            "info(\"Bob\", age=20)",
+            "info(name=\"Bob\", 20)",
+            "info(20, name=\"Bob\")"
+          ],
+          "answer": [
+            "A",
+            "B"
+          ],
+          "type": "multiple",
+          "explanation": "A 是純關鍵字呼叫（順序沒差）；B 是位置參數混用關鍵字參數（正確）；C 與 D 錯誤，因為位置參數必須在關鍵字參數**之前**，且 D 會導致 name 收到兩次值 (一次位置，一次關鍵字)。"
+        }
+      ]
+    },
+    {
+      "difficulty": 3,
+      "description": "作用域與 Lambda",
+      "questions": [
+        {
+          "id": "06475809-1a2b-43ce-45f0-678901234512",
+          "question": "執行下列程式碼後，輸出為何？\nx = 10\ndef foo():\n    x = 20\n    print(x)\nfoo()\nprint(x)",
+          "code": null,
+          "options": [
+            "20 然後 20",
+            "20 然後 10",
+            "10 然後 10",
+            "Error"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "函式內的 `x = 20` 建立了一個**區域變數** x，不會影響外部的**全域變數** x。"
+        },
+        {
+          "id": "1758691a-2b3c-44df-5601-789012345623",
+          "question": "下列關於 Lambda 函式的敘述，哪些正確？（多選）",
+          "code": null,
+          "options": [
+            "Lambda 函式可以包含多行程式碼",
+            "Lambda 函式通常用於簡短的匿名函式",
+            "語法為 `lambda arguments: expression`",
+            "Lambda 函式不能有回傳值"
+          ],
+          "answer": [
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "A 錯誤，Lambda 只能有一行運算式；D 錯誤，Lambda 會自動回傳該運算式的結果。"
+        },
+        {
+          "id": "28697a2b-3c4d-45e0-6712-890123456734",
+          "question": "若要在函式內部修改全域變數的值，需使用哪個關鍵字？",
+          "code": null,
+          "options": [
+            "static",
+            "global",
+            "outer",
+            "super"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "需宣告 `global x` 才能在函式內對全域變數 x 進行賦值操作。"
+        }
+      ]
+    },
+    {
+      "difficulty": 4,
+      "description": "不定長度參數與遞迴基礎",
+      "questions": [
+        {
+          "id": "397a8b3c-4d5e-46f1-7823-901234567845",
+          "question": "執行下列程式碼，`args` 的型別為何？\ndef func(*args):\n    print(type(args))\nfunc(1, 2, 3)",
+          "code": null,
+          "options": [
+            "list",
+            "tuple",
+            "dict",
+            "set"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`*args` 會將所有接收到的位置參數打包成一個 Tuple。"
+        },
+        {
+          "id": "4a8b9c4d-5e6f-4702-8934-012345678956",
+          "question": "關於 `**kwargs` 的用法，下列敘述何者正確？",
+          "code": null,
+          "options": [
+            "接收不定長度的位置參數",
+            "接收不定長度的關鍵字參數，並打包成 Dictionary",
+            "必須放在參數列表的最前面",
+            "只能接收字串型別的參數"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`**kwargs` 用於接收 key=value 形式的參數，並轉為字典。"
+        },
+        {
+          "id": "5b9cad5e-6f70-4813-9a45-123456789067",
+          "question": "遞迴函式 (Recursive Function) 必須具備什麼條件，以避免無限迴圈？",
+          "code": null,
+          "options": [
+            "基準情況 (Base Case)",
+            "全域變數 (Global Variable)",
+            "迴圈結構 (Loop)",
+            "例外處理 (Try-Except)"
+          ],
+          "answer": "A",
+          "type": "single",
+          "explanation": "遞迴必須有一個終止條件 (Base Case)，否則會無限呼叫直到 Stack Overflow。"
+        }
+      ]
+    },
+    {
+      "difficulty": 5,
+      "description": "進階遞迴與陷阱",
+      "questions": [
+        {
+          "id": "6cadbe6f-7081-4924-ab56-234567890178",
+          "question": "這是一個經典的 Python 陷阱題。執行下列程式碼兩次，第二次的輸出為何？\ndef append_item(i, item_list=[]):\n    item_list.append(i)\n    return item_list\n\nprint(append_item(1))\nprint(append_item(2))",
+          "code": null,
+          "options": [
+            "[2]",
+            "[1, 2]",
+            "Error",
+            "None"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "Python 的預設參數只會被評估一次（在函式定義時）。因此 `item_list` 指向同一個列表物件，第二次呼叫會延續上次的結果。"
+        },
+        {
+          "id": "7dbecf70-8192-4a35-bc67-345678901289",
+          "question": "關於 Python 的遞迴限制，下列敘述哪些正確？（多選）",
+          "code": null,
+          "options": [
+            "預設有遞迴深度限制 (通常是 1000)，以防止 Stack Overflow",
+            "可以使用 `sys.setrecursionlimit()` 修改限制",
+            "Python 支援尾呼叫優化 (Tail Call Optimization)，無限遞迴也不會當機",
+            "超過遞迴限制會拋出 `RecursionError`"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "D"
+          ],
+          "type": "multiple",
+          "explanation": "C 錯誤，標準 Python (CPython) 直譯器**不支援**尾呼叫優化。"
+        },
+        {
+          "id": "8ecfd081-92a3-4b46-cd78-456789012390",
+          "question": "函式在 Python 中是一等公民 (First-class Object)，這代表什麼意思？（多選）",
+          "code": null,
+          "options": [
+            "函式可以被當作參數傳遞給其他函式",
+            "函式可以作為另一個函式的回傳值",
+            "函式可以被賦值給變數",
+            "函式必須定義在類別 (Class) 裡面"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "D 錯誤，函式可以獨立定義，不一定要依附在類別中。"
+        }
+      ]
+    }
+  ]
+}

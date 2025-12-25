@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>歷史紀錄</title>
+        <link rel="stylesheet" href="css/layout.css">
+        <link rel="stylesheet" href="css/style.css">
+        <script src="js/jquery-3.7.1.min.js"></script>
+        <script src="js/common.js"></script>
+        <style>
+            .history-item {
+                cursor: pointer;
+                transition: 0.2s;
+                border-left: 5px solid transparent;
+                padding: 15px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .history-item:hover {
+                border-left-color: var(--primary);
+                background-color: #f8f9ff;
+            }
+
+            .footer-action {
+                text-align: center;
+                margin-top: 20px;
+            }
+
+            .modal-custom-size {
+                width: 90%;
+                max-width: 800px;
+            }
+
+            .modal-header-custom {
+                color: var(--primary);
+                border-bottom: 1px solid #eee;
+                padding-bottom: 10px;
+            }
+
+            .modal-content-scrollable {
+                max-height: 70vh;
+                overflow-y: auto;
+                padding-right: 10px;
+            }
+
+            .empty-record-msg {
+                text-align: center;
+                color: #999;
+            }
+
+            .score-col {
+                text-align: right;
+            }
+
+            .score-highlight {
+                color: var(--primary);
+                font-weight: bold;
+                font-size: 1.2rem;
+            }
+
+            .option-item-div {
+                padding: 10px;
+                border-radius: 8px;
+                margin-bottom: 5px;
+            }
+
+            .detail-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .question-title-div {
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+
+            .explanation-box {
+                margin-top: 10px;
+                font-size: 0.9rem;
+                color: #666;
+                background: #f5f5f5;
+                padding: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1 class="page-title"><i class="fa-solid fa-clock-rotate-left"></i> 歷史紀錄</h1>
+
+            <div class="card">
+                <div id="historyList">
+                </div>
+            </div>
+
+            <div class="footer-action">
+                <a href="index.html" class="btn btn-outline">回首頁</a>
+            </div>
+        </div>
+
+        <div id="detailModal" class="modal">
+            <div class="modal-content modal-custom-size">
+                <span class="close-btn" id="closeDetail">&times;</span>
+                <h2 class="modal-header-custom">測驗詳情</h2>
+                <div id="modalContentArea" class="modal-content-scrollable">
+                    <p>載入中...</p>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            $(function() {
+                // 讀取歷史紀錄
+                const records = getQuizRecords(); // from common.js
+                const $list = $('#historyList');
+
+                if (records.length === 0) {
+                    $list.html('<p class="empty-record-msg">目前沒有任何測驗紀錄。</p>');
+                } else {
+                    records.forEach((rec, index) => {
+                        const date = new Date(rec.timestamp);
+                        const dateStr = `${date.getFullYear()}/${date.getMonth()+1}/${date.getDate()} ${date.getHours()}:${date.getMinutes().toString().padStart(2,'0')}`;
+
+                        const html = `
+                            <div class="history-item" data-index="${index}">
+                                <div class="row">
+                                    <div class="col-6"><strong>${dateStr}</strong></div>
+                                    <div class="col-6 score-col">
+                                        答對題數: <span class="score-highlight">${rec.score}</span> / ${rec.total}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        $list.append(html);
+                    });
+                }
+
+                // 預載所有題目資料 (為了顯示詳情)
+                let allQuestionsMap = {};
+                // 寫死的 JSON 題目
+                const jsonFiles = ['basicType', 'collect', 'foreach', 'functionAndRecursion', 'moduleAndPackage', 'tryCatchAndClass'];
+                const loads = jsonFiles.map(f => {
+                    return $.getJSON(`json/${f}.json`)
+                        .then(data => {
+                            return parseQuestionsFromData(data);
+                        })
+                        .catch(() => {
+                            return [];
+                        });
+                });
+
+                Promise.all(loads).then(results => {
+                    const allQs = results.flat();
+                    allQs.forEach(q => allQuestionsMap[q.id] = q);
+                });
+
+                // 點擊查看詳情
+                $(document).on('click', '.history-item', function() {
+                    const idx = $(this).data('index');
+                    const record = records[idx];
+                    const $content = $('#modalContentArea');
+                    $content.empty();
+
+                    if (!record.details) {
+                        $content.text("此紀錄格式舊，無法顯示詳情");
+                        return;
+                    }
+
+                    record.details.forEach((detail, i) => {
+                        const qData = allQuestionsMap[detail.qId];
+                        if (!qData) return;
+
+                        const isUnanswered = !detail.myAns || (Array.isArray(detail.myAns) && detail.myAns.length === 0);
+                        const isSingle = qData.type === 'single';
+
+                        let optHtml = '';
+                        qData.options.forEach((opt, j) => {
+                            const char = String.fromCharCode(65 + j);
+
+                            let classes = ['form-check-label', 'option-item-div'];
+                            let icon = '';
+
+                            // 是否為正確答案 (一律綠底)
+                            const isCorrectAns = (Array.isArray(qData.answer) ? qData.answer.includes(char) : qData.answer === char);
+                            if (isCorrectAns) {
+                                classes.push('bg-correct');
+                                icon = '<i class="fa-solid fa-check"></i> ';
+                            }
+
+                            // 邊框邏輯
+                            const isMyAns = (Array.isArray(detail.myAns) ? detail.myAns.includes(char) : detail.myAns === char);
+
+                            if (isUnanswered) {
+                                // --- 未作答 ---
+                                if (isCorrectAns) {
+                                    classes.push('border-warning-dashed'); // 黃色虛線
+                                } else {
+                                    classes.push('border-default');
+                                }
+                            } else {
+                                // --- 已作答 ---
+                                if (isMyAns) {
+                                    // User 選了這個
+                                    if (isCorrectAns) {
+                                        classes.push('border-success-solid'); // 綠色實線
+                                    } else {
+                                        classes.push('border-danger-solid');  // 紅色實線
+                                        icon = '<i class="fa-solid fa-xmark"></i> ';
+                                    }
+                                } else {
+                                    // User 沒選這個
+                                    if (isCorrectAns) {
+                                        // 這是正確答案，但被漏選了
+                                        if (!isSingle) {
+                                            // 多選：其他正確答案加上黃色虛線
+                                            classes.push('border-warning-dashed');
+                                        } else {
+                                            // 單選：沒選到的正確答案維持預設 (已有綠底)
+                                            classes.push('border-default');
+                                        }
+                                    } else {
+                                        classes.push('border-default');
+                                    }
+                                }
+                            }
+
+                            const classString = classes.join(' ');
+                            optHtml += `<div class="${classString}">${icon}${char}. ${opt}</div>`;
+                        });
+
+                        const cardHtml = `
+                            <div class="card detail-card">
+                                <div class="question-title-div">Q${i+1}. ${qData.question}</div>
+                                <div>${optHtml}</div>
+                                ${qData.explanation ? `<div class="explanation-box">解析：${qData.explanation}</div>` : ''}
+                            </div>
+                        `;
+                        $content.append(cardHtml);
+                    });
+
+                    $('#detailModal').addClass('is-visible');
+                });
+
+                // 關閉 Modal
+                $('#closeDetail').click(() => $('#detailModal').removeClass('is-visible'));
+            });
+        </script>
+    </body>
+</html>

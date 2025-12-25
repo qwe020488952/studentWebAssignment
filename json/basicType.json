@@ -1,0 +1,275 @@
+{
+  "topic": "basicType",
+  "topicName": "資料型別、變數、運算子",
+  "questionContent": [
+    {
+      "difficulty": 1,
+      "description": "基礎觀念與命名規則",
+      "questions": [
+        {
+          "id": "a82c9f1b-4d3e-4fa1-8c7b-123456789abc",
+          "question": "在 Python 中，下列哪一個變數名稱是**不合法**的？",
+          "code": null,
+          "options": [
+            "my_variable",
+            "_private_var",
+            "9th_value",
+            "value_9"
+          ],
+          "answer": "C",
+          "type": "single",
+          "explanation": "變數名稱開頭不能是數字。"
+        },
+        {
+          "id": "b93d0a2c-5e4f-4ab2-9d8c-234567890bcd",
+          "question": "下列哪些是 Python 中合法的數值型別（Numeric Types）？（多選）",
+          "code": null,
+          "options": [
+            "int (整數)",
+            "float (浮點數)",
+            "complex (複數)",
+            "double (雙精度)"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "Python 原生支援 int, float, complex。Double 是 C/Java 等語言的稱呼，Python 的 float 即對應雙精度浮點數。"
+        },
+        {
+          "id": "c04e1b3d-6f5a-4bc3-0e9d-345678901cde",
+          "question": "執行 `print(type(\"Hello\"))` 的結果為何？",
+          "code": null,
+          "options": [
+            "<class 'str'>",
+            "<class 'string'>",
+            "<class 'char'>",
+            "<class 'text'>"
+          ],
+          "answer": "A",
+          "type": "single",
+          "explanation": "字串在 Python 中的型別名稱是 `str`。"
+        }
+      ]
+    },
+    {
+      "difficulty": 2,
+      "description": "基礎運算與邏輯",
+      "questions": [
+        {
+          "id": "d15f2c4e-7a6b-4cd4-1f0e-456789012def",
+          "question": "下列運算式中，哪些結果會等於整數 `10`？（多選）",
+          "code": null,
+          "options": [
+            "20 // 2",
+            "5 * 2",
+            "int(10.9)",
+            "10.0"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "A為整數除法，B為整數乘法，C將浮點數無條件捨去小數轉為整數。D 雖然數值是 10 但型別為 float。"
+        },
+        {
+          "id": "e26a3d5f-8b7c-4de5-2a1f-567890123ef0",
+          "question": "執行下列程式碼後，輸出結果為何？\nprint(bool(0), bool(1), bool(\"\"))",
+          "code": null,
+          "options": [
+            "False True False",
+            "False True True",
+            "True True False",
+            "False False False"
+          ],
+          "answer": "A",
+          "type": "single",
+          "explanation": "在 Python 中，`0` 與空字串 `\"\"` 視為 False，非零數值視為 True。"
+        },
+        {
+          "id": "f37b4e6a-9c8d-4ef6-3b2a-678901234f01",
+          "question": "若 `a = 5`，下列哪些運算操作會改變 `a` 本身的值？（多選）",
+          "code": null,
+          "options": [
+            "a + 1",
+            "a = a * 2",
+            "a += 3",
+            "print(a)"
+          ],
+          "answer": [
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "只有賦值運算（=, +=）會改變變數內容，單純的運算（a+1）若沒賦值回 a，不會改變 a。"
+        }
+      ]
+    },
+    {
+      "difficulty": 3,
+      "description": "字串操作與格式化",
+      "questions": [
+        {
+          "id": "0a8c5f7b-0d9e-4f1a-4c3b-789012345012",
+          "question": "下列定義字串的方式，哪些是 Python 合法的語法？（多選）",
+          "code": null,
+          "options": [
+            "s = 'Hello'",
+            "s = \"Hello\"",
+            "s = '''Hello'''",
+            "s = `Hello`"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "Python 支援單引號、雙引號及三引號。反引號 (`) 在 Python 3 是不合法的。"
+        },
+        {
+          "id": "1b9d6a8c-1e0f-5a2b-5d4c-890123456123",
+          "question": "執行下列切片操作 `s = \"ABCDE\"`，`print(s[::-1])` 的結果是？",
+          "code": null,
+          "options": [
+            "ABCDE",
+            "EDCBA",
+            "E",
+            "Error"
+          ],
+          "answer": "B",
+          "type": "single",
+          "explanation": "`[::-1]` 表示從頭到尾，間隔為 -1，即為反轉字串。"
+        },
+        {
+          "id": "2c0e7b9d-2f1a-6b3c-6e5d-901234567234",
+          "question": "關於 f-string 格式化，下列哪些寫法正確？（假設 `n=10`）（多選）",
+          "code": null,
+          "options": [
+            "f\"Number is {n}\"",
+            "f\"Result: {n * 2}\"",
+            "\"Number is {n}\"",
+            "f\"Float: {n:.2f}\""
+          ],
+          "answer": [
+            "A",
+            "B",
+            "D"
+          ],
+          "type": "multiple",
+          "explanation": "C 選項前面沒有加 f，所以不會進行變數替換。"
+        }
+      ]
+    },
+    {
+      "difficulty": 4,
+      "description": "物件特性與記憶體",
+      "questions": [
+        {
+          "id": "3d1f8cae-3a2b-7c4d-7f6e-012345678345",
+          "question": "下列哪些資料型別是**不可變的 (Immutable)**？（多選）",
+          "code": null,
+          "options": [
+            "list",
+            "tuple",
+            "str",
+            "dict"
+          ],
+          "answer": [
+            "B",
+            "C"
+          ],
+          "type": "multiple",
+          "explanation": "List 和 Dict 是可變的，Tuple 和 String 建立後內容無法修改。"
+        },
+        {
+          "id": "4e2a9dbf-4b3c-8d5e-8a7f-123456789456",
+          "question": "執行下列程式碼，最後 `b` 的值為何？\na = [1, 2]\nb = a\na = [3, 4]\nprint(b)",
+          "code": null,
+          "options": [
+            "[1, 2]",
+            "[3, 4]",
+            "[1, 2, 3, 4]",
+            "Error"
+          ],
+          "answer": "A",
+          "type": "single",
+          "explanation": "雖然一開始 b 指向 a 的物件，但第三行 `a = [3, 4]` 是將 a 指向一個**新的物件**，並沒有修改原本的 `[1, 2]`，所以 b 仍指向原物件。"
+        },
+        {
+          "id": "5f3b0ec0-5c4d-9e6f-9b8a-234567890567",
+          "question": "下列關於浮點數的比較，何者結果為 `True`？（多選）",
+          "code": null,
+          "options": [
+            "0.1 + 0.2 == 0.3",
+            "0.5 + 0.5 == 1.0",
+            "float(\"nan\") == float(\"nan\")",
+            "abs((0.1 + 0.2) - 0.3) < 1e-9"
+          ],
+          "answer": [
+            "B",
+            "D"
+          ],
+          "type": "multiple",
+          "explanation": "A 因精度問題為 False；C 中 NaN 不等於任何值（包括自己）；D 是正確比較浮點數的方法；B 因為 0.5 是 2 的次方倒數，二進位可精確表示，故相等。"
+        }
+      ]
+    },
+    {
+      "difficulty": 5,
+      "description": "進階運算與陷阱",
+      "questions": [
+        {
+          "id": "6a4c1fd1-6d5e-0f7a-ac9b-345678901678",
+          "question": "下列關於 `is` 與 `==` 的敘述，哪些是正確的？（多選）",
+          "code": null,
+          "options": [
+            "`==` 比較的是物件的值 (Value)",
+            "`is` 比較的是物件的記憶體位址 (Identity)",
+            "若 `a == b` 為 True，則 `a is b` 一定為 True",
+            "若 `a is b` 為 True，則 `a == b` 通常為 True"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "D"
+          ],
+          "type": "multiple",
+          "explanation": "兩個值相同的物件（如兩個獨立的 `[1, 2]` list），它們 `==` 為 True，但記憶體位置不同，故 `is` 為 False。"
+        },
+        {
+          "id": "7b5d2ae2-7e6f-1a8b-bd0c-456789012789",
+          "question": "Python 支援連續比較運算子，請問下列運算式何者結果為 `True`？",
+          "code": null,
+          "options": [
+            "1 < 2 < 3",
+            "1 < 3 > 2",
+            "1 == 1 < 5",
+            "以上皆是"
+          ],
+          "answer": "D",
+          "type": "single",
+          "explanation": "Python 會將連續比較展開為 `and` 連接，A(1<2 and 2<3), B(1<3 and 3>2), C(1==1 and 1<5)，全部皆成立。"
+        },
+        {
+          "id": "8c6e3bf3-8f7a-2b9c-ce1d-567890123890",
+          "question": "執行下列程式碼後，變數 `x` 的值為何？\nx = True\nx |= False\nx &= True",
+          "code": null,
+          "options": [
+            "True",
+            "False",
+            "1",
+            "0"
+          ],
+          "answer": "A",
+          "type": "single",
+          "explanation": "`|=` 是 Bitwise OR，True OR False 為 True；`&=` 是 Bitwise AND，True AND True 結果仍為 True。"
+        }
+      ]
+    }
+  ]
+}
